@@ -70,7 +70,8 @@ TugasMagang/
 | [`Tugas3_ArduSub/`](Tugas3_ArduSub/README.md) | ArduSub, QGroundControl, dan MAVROS (`rov_bridge`): komunikasi MAVLink & *RC override*. | [Google Drive](https://drive.google.com/drive/folders/1f1s-dosBEbthkyddI8bhrZylXGc4dml9?usp=drive_link) |
 | [`Tugas4_BehaviourTree/`](Tugas4_BehaviourTree/README.md) | Behavior Tree (`turtlesim_bt_tutorial`): misi otonom reaktif (`EmergencyStop`, `ReturnToHome`, `Patrol`). | [Google Drive](https://drive.google.com/drive/folders/1LMva4s0CnXQUU7t3HK31Dt-S3becPBpi?usp=drive_link) |
 | [`Tugas5_Gazebo/`](Tugas5_Gazebo/README.md) | Simulasi Gazebo Harmonic: uji *buoyancy*, bridge kamera, & paket simulasi lengkap. | [Google Drive](https://drive.google.com/drive/folders/1FpRD3i5eiycp19_ZOqj-TkfBHD2lMO0j?usp=drive_link) |
-| [`FP_Individu/`](FP_Individu/README.md) | **Final Project Individu:** integrasi penuh simulasi Mini-ROV `membanyu`, manipulator, ArduSub SITL, MAVROS, & OpenCV QR Scanner. | *(perbarui link Google Drive)* |
+| [`FP_Individu/`](FP_Individu/README.md) | **Final Project Individu:** integrasi penuh simulasi Mini-ROV `membanyu`, manipulator, ArduSub SITL, MAVROS, & OpenCV QR Scanner. | *[Google Drive](https://drive.google.com/drive/folders/1FpRD3i5eiycp19_ZOqj-TkfBHD2lMO0j?usp=drive_link)
+* |
 
 ## 5. Langkah Build Singkat (`colcon build`)
 
