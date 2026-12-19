@@ -1,0 +1,71 @@
+<root BTCPP_format="4" main_tree_to_execute="AUVMission">
+  <BehaviorTree ID="AUVMission">
+    <KeepRunningUntilFailure>
+      <ReactiveFallback name="MissionPriority">
+
+        <Sequence name="EmergencyStopBranch">
+          <IsEmergencyStop />
+          <DriveForward speed="0.0" />
+          <SetPenColor r="255" g="255" b="0" width="4" />
+        </Sequence>
+
+        <Sequence name="ReturnToHomeBranch">
+          <IsBatteryLow threshold="20.0" />
+          <SetPenColor r="0" g="120" b="255" width="4" />
+          <Fallback name="NavigateOrHoldHome">
+            <Sequence name="HoldAtHome">
+              <CheckAtHome home_x="5.5" home_y="5.5" tolerance="0.5" home_theta="{home_theta}" />
+              <DriveForward speed="0.0" />
+            </Sequence>
+            <ReactiveSequence name="MoveTowardHome">
+              <Inverter>
+                <CheckAtHome home_x="5.5" home_y="5.5" tolerance="0.5" home_theta="{home_theta}" />
+              </Inverter>
+              <Sequence name="SteerToHome">
+                <DriveForward speed="0.0" />
+                <RotateTurtle theta="{home_theta}" />
+                <DriveForward speed="2.0" />
+                <Sleep msec="200" />
+              </Sequence>
+            </ReactiveSequence>
+          </Fallback>
+        </Sequence>
+
+        <ReactiveSequence name="PatrolAndRecovery">
+          <Fallback name="EnsureInsideGeofence">
+            <CheckNotOutOfBounds margin="2.0" escape_theta="{escape_theta}" />
+            <Sequence name="BoundaryRecovery">
+              <DriveForward speed="0.0" />
+              <SetPenColor r="255" g="0" b="0" width="4" />
+              <Timeout msec="3000">
+                <RotateTurtle theta="{escape_theta}" />
+              </Timeout>
+              <DriveForward speed="2.0" />
+              <Sleep msec="600" />
+              <SetPenColor r="0" g="255" b="0" width="3" />
+            </Sequence>
+          </Fallback>
+
+          <Fallback name="PatrolSquare">
+            <ReactiveSequence name="SafePatrol">
+              <CheckPatrolStraight margin="2.0" turn_theta="{turn_theta}" />
+              <Sequence name="CruiseStep">
+                <SetPenColor r="0" g="255" b="0" width="3" />
+                <DriveForward speed="2.0" />
+                <Sleep msec="200" />
+              </Sequence>
+            </ReactiveSequence>
+            <Sequence name="CornerTurn">
+              <DriveForward speed="0.0" />
+              <SetPenColor r="0" g="255" b="0" width="3" />
+              <Timeout msec="3000">
+                <RotateTurtle theta="{turn_theta}" />
+              </Timeout>
+            </Sequence>
+          </Fallback>
+        </ReactiveSequence>
+
+      </ReactiveFallback>
+    </KeepRunningUntilFailure>
+  </BehaviorTree>
+</root>
